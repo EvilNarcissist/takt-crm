@@ -34,7 +34,7 @@ function greetingArt(next){
  const [hours,minutes]=next.time.split(':').map(Number), hand=(degrees,length)=>[84+Math.sin(degrees*Math.PI/180)*length,84-Math.cos(degrees*Math.PI/180)*length];
  const hour=hand((hours%12)*30+minutes*.5,34), minute=hand(minutes*6,56);
  const marks=Array.from({length:60},(_,n)=>{const a=hand(n*6,n%5?68:62),b=hand(n*6,74);return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke-width="'+(n%5?0.7:1.75)+'" opacity="'+(n%5?.4:.9)+'"/>'}).join('');
- return '<div class="heroArt"><svg viewBox="0 0 168 168" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="84" cy="84" r="77"/>'+marks+'<path d="M84 84L'+hour.join(' ')+'" stroke-width="4"/><path d="M84 84L'+minute.join(' ')+'" stroke="#f8d491" stroke-width="2"/><circle cx="84" cy="84" r="4" fill="currentColor"/></g></svg><div class="appointment"><span class="dialLabel">Следующее занятие</span><strong class="dialTime">'+esc(next.time)+'</strong><small>'+esc(person(next.student)?.name||'Ученик')+' / '+next.mins+' мин</small></div></div>';
+ return '<div class="heroArt"><svg viewBox="0 0 168 168" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="84" cy="84" r="77"/>'+marks+'<path d="M84 84L'+hour.join(' ')+'" stroke-width="4"/><path d="M84 84L'+minute.join(' ')+'" stroke="#91e4bf" stroke-width="2"/><circle cx="84" cy="84" r="4" fill="currentColor"/></g></svg><div class="appointment"><span class="dialLabel">Следующее занятие</span><strong class="dialTime">'+esc(next.time)+'</strong><small>'+esc(person(next.student)?.name||'Ученик')+' / '+next.mins+' мин</small></div></div>';
 }
 function navbar(view){
  const count=db.leads.filter(l=>l.stage==='new').length;
